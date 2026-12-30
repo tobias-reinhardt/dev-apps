@@ -1,0 +1,37 @@
+<!--
+  The one source of all app icons (issue #37, docs/design/stil.md), and the SVG favicon itself.
+  `npm run icons` renders the raster files. Coarse on purpose, it has to read at 16 pixels.
+  Each alternating ring is one circle whose dashes are its segments.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-256 -256 512 512">
+  <!-- Surround -->
+  <circle r="256" fill="#141315" />
+  <circle r="212" fill="none" stroke="#b8241e" stroke-width="68" />
+  <g fill="#ffc933">
+    <path id="star" d="M0-236L6-220 23-219 10-209 14-193 0-202-14-193-10-209-23-219-6-220Z" />
+    <use href="#star" transform="rotate(90)" />
+    <use href="#star" transform="rotate(180)" />
+    <use href="#star" transform="rotate(270)" />
+  </g>
+
+  <!-- Board: eight wide segments, turned so that one sits at the top -->
+  <circle r="184" fill="#0d0b0a" />
+  <g fill="none" transform="rotate(-112.5)">
+    <circle r="86" stroke="#f0e4c8" stroke-width="172" />
+    <circle r="86" stroke="#1a1715" stroke-width="172" pathLength="8" stroke-dasharray="1 1" />
+    <circle r="157" stroke="#1f7a4d" stroke-width="30" />
+    <circle r="157" stroke="#d03a2f" stroke-width="30" pathLength="8" stroke-dasharray="1 1" />
+  </g>
+  <circle r="62" fill="#1f7a4d" />
+  <circle r="34" fill="#d03a2f" />
+
+  <!-- Dart: the tip is in the bull, the body points down to the right -->
+  <g transform="rotate(-40)" stroke="#0b0908" stroke-width="12" stroke-linejoin="round">
+    <path d="M0 0L13 58H-13Z" fill="#f5f3ee" />
+    <rect x="-11" y="130" width="22" height="50" fill="#a9adb3" />
+    <rect x="-26" y="52" width="52" height="86" rx="14" fill="#d5d8dc" />
+    <path d="M-26 83H26M-26 108H26" />
+    <path d="M0 160L-76 186-68 236 0 220Z" fill="#ffc933" />
+    <path d="M0 160L76 186 68 236 0 220Z" fill="#e0a416" />
+  </g>
+</svg>

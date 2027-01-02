@@ -1,37 +1,45 @@
 <!--
-  The one source of all app icons (issue #37, docs/design/stil.md), and the SVG favicon itself.
-  `npm run icons` renders the raster files. Coarse on purpose, it has to read at 16 pixels.
-  Each alternating ring is one circle whose dashes are its segments.
+  The favicon (issue #102, docs/design/stil.md): the app icon reduced for 16 to 32 pixels, no stars, wires or
+  grooves. Each alternating ring is one circle whose dashes are its segments. The app icon itself is
+  scripts/app-icon.svg.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-256 -256 512 512">
-  <!-- Surround -->
-  <circle r="256" fill="#141315" />
-  <circle r="212" fill="none" stroke="#b8241e" stroke-width="68" />
-  <g fill="#ffc933">
-    <path id="star" d="M0-236L6-220 23-219 10-209 14-193 0-202-14-193-10-209-23-219-6-220Z" />
-    <use href="#star" transform="rotate(90)" />
-    <use href="#star" transform="rotate(180)" />
-    <use href="#star" transform="rotate(270)" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="surround" gradientUnits="userSpaceOnUse" cx="200" cy="130" r="420">
+      <stop stop-color="#e0392f" />
+      <stop offset="0.6" stop-color="#a81e1a" />
+      <stop offset="1" stop-color="#57100e" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0a8" />
+      <stop offset="0.5" stop-color="#ffc933" />
+      <stop offset="1" stop-color="#d99307" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#surround)" />
 
   <!-- Board: eight wide segments, turned so that one sits at the top -->
-  <circle r="184" fill="#0d0b0a" />
-  <g fill="none" transform="rotate(-112.5)">
-    <circle r="86" stroke="#f0e4c8" stroke-width="172" />
-    <circle r="86" stroke="#1a1715" stroke-width="172" pathLength="8" stroke-dasharray="1 1" />
-    <circle r="157" stroke="#1f7a4d" stroke-width="30" />
-    <circle r="157" stroke="#d03a2f" stroke-width="30" pathLength="8" stroke-dasharray="1 1" />
+  <circle cx="256" cy="256" r="212" fill="#141112" />
+  <g fill="none" transform="rotate(-112.5 256 256)">
+    <circle cx="256" cy="256" r="97" stroke="#f6e9c8" stroke-width="194" />
+    <circle cx="256" cy="256" r="97" stroke="#221e1c" stroke-width="194" pathLength="8" stroke-dasharray="1 1" />
+    <circle cx="256" cy="256" r="174" stroke="#23895a" stroke-width="40" />
+    <circle cx="256" cy="256" r="174" stroke="#dc3c30" stroke-width="40" pathLength="8" stroke-dasharray="1 1" />
   </g>
-  <circle r="62" fill="#1f7a4d" />
-  <circle r="34" fill="#d03a2f" />
+  <circle cx="256" cy="256" r="62" fill="#23895a" />
+  <circle cx="256" cy="256" r="32" fill="#dc3c30" />
 
   <!-- Dart: the tip is in the bull, the body points down to the right -->
-  <g transform="rotate(-40)" stroke="#0b0908" stroke-width="12" stroke-linejoin="round">
-    <path d="M0 0L13 58H-13Z" fill="#f5f3ee" />
-    <rect x="-11" y="130" width="22" height="50" fill="#a9adb3" />
-    <rect x="-26" y="52" width="52" height="86" rx="14" fill="#d5d8dc" />
-    <path d="M-26 83H26M-26 108H26" />
-    <path d="M0 160L-76 186-68 236 0 220Z" fill="#ffc933" />
-    <path d="M0 160L76 186 68 236 0 220Z" fill="#e0a416" />
+  <g transform="translate(256 256) rotate(-45)">
+    <path d="M0 0L18 74H-18Z" fill="#fff" />
+    <rect x="-36" y="64" width="72" height="116" rx="24" fill="url(#gold)" stroke="#3a2503" stroke-width="10" />
+    <path
+      d="M0 160C40 168 112 196 112 232L96 292C70 296 30 282 0 262C-30 282-70 296-96 292L-112 232C-112 196-40 168 0 160Z"
+      fill="url(#gold)"
+      stroke="#3a2503"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+    <path d="M0 176V262" stroke="#a86f06" stroke-width="12" stroke-linecap="round" />
   </g>
 </svg>
